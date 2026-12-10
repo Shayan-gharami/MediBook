@@ -1,0 +1,64 @@
+<div class="admin-login-page">
+
+  <div class="admin-login-card">
+
+    <div class="admin-logo">
+      &#10010; Medi<span>Book</span>
+    </div>
+
+    <div class="admin-label">
+      ADMIN PORTAL
+    </div>
+
+    <h1>Welcome Back</h1>
+
+    <p class="admin-login-subtitle">
+      Login to manage MediBook.
+    </p>
+
+    <form ng-submit="login()">
+
+      <label for="admin-email">Email Address</label>
+
+      <input
+        id="admin-email"
+        type="email"
+        placeholder="Enter admin email"
+        ng-model="admin.email"
+        required
+      />
+
+      <label for="admin-password">Password</label>
+
+      <input
+        id="admin-password"
+        type="password"
+        placeholder="Enter admin password"
+        ng-model="admin.password"
+        required
+      />
+
+      <p class="login-error" ng-if="error">
+        {{ error }}
+      </p>
+
+      <button
+        type="submit"
+        class="admin-login-btn"
+        ng-disabled="loading"
+      >
+        {{ loading ? "Logging in..." : "Admin Login" }}
+      </button>
+
+    </form>
+
+    <a
+      href="http://localhost:5173"
+      class="patient-website-link"
+    >
+      &larr; Back to Patient Website
+    </a>
+
+  </div>
+
+</div>

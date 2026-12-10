@@ -1,0 +1,306 @@
+<div class="admin-layout">
+
+  <!-- Top Navigation -->
+  <header class="admin-topbar">
+
+    <div class="topbar-logo">
+      &#10010; MediBook
+    </div>
+
+    <div class="admin-profile">
+      <span>Admin Portal</span>
+      <div class="profile-avatar">A</div>
+    </div>
+
+  </header>
+
+  <div class="admin-body">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+      <p class="sidebar-heading">MANAGEMENT</p>
+
+      <a href="#!/dashboard" class="sidebar-link">
+        Dashboard
+      </a>
+
+      <a href="#!/doctors" class="sidebar-link active">
+        Manage Doctors
+      </a>
+
+      <a href="#!/appointments" class="sidebar-link">
+        Appointments
+      </a>
+
+      <hr />
+
+      <button
+        class="sidebar-logout"
+        ng-click="logout()"
+      >
+        Logout
+      </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+      <div class="dashboard-heading">
+
+        <div>
+          <h1>Manage Doctors</h1>
+          <p>Add, edit and manage medical professionals.</p>
+        </div>
+
+        <button
+          class="add-doctor-btn"
+          ng-click="openAddForm()"
+          ng-disabled="saving"
+        >
+          + Add Doctor
+        </button>
+
+      </div>
+
+      <!-- Messages -->
+      <p class="login-error" ng-if="error">
+        {{ error }}
+      </p>
+
+      <p class="success-message" ng-if="success">
+        {{ success }}
+      </p>
+
+      <!-- Add and Edit Doctor Form -->
+      <section class="doctor-form-card" ng-if="showForm">
+
+        <h2>
+          {{ editMode ? "Edit Doctor" : "Add New Doctor" }}
+        </h2>
+
+        <form ng-submit="saveDoctor()">
+
+          <div class="doctor-form-grid">
+
+            <div class="doctor-form-group">
+              <label>Doctor Name</label>
+
+              <input
+                type="text"
+                ng-model="doctorForm.name"
+                placeholder="Enter doctor name"
+                required
+              />
+            </div>
+
+            <div class="doctor-form-group">
+              <label>Specialty</label>
+
+              <input
+                type="text"
+                ng-model="doctorForm.specialty"
+                placeholder="Enter specialty"
+                required
+              />
+            </div>
+
+            <div class="doctor-form-group">
+              <label>Experience (Years)</label>
+
+              <input
+                type="number"
+                ng-model="doctorForm.experience"
+                min="0"
+                required
+              />
+            </div>
+
+            <div class="doctor-form-group">
+              <label>Consultation Fee (₹)</label>
+
+              <input
+                type="number"
+                ng-model="doctorForm.fee"
+                min="0"
+                required
+              />
+            </div>
+
+          </div>
+
+          <div class="doctor-form-group">
+
+            <label>Description</label>
+
+            <textarea
+              ng-model="doctorForm.description"
+              placeholder="Enter doctor description"
+              rows="4"
+            ></textarea>
+
+          </div>
+
+          <label class="availability-checkbox">
+
+            <input
+              type="checkbox"
+              ng-model="doctorForm.available"
+            />
+
+            Available for appointments
+
+          </label>
+
+          <div class="doctor-form-actions">
+
+            <button
+              type="submit"
+              class="add-doctor-btn"
+              ng-disabled="saving"
+            >
+              {{ saving ? "Saving..." :
+                 (editMode ? "Update Doctor" : "Save Doctor") }}
+            </button>
+
+            <button
+              type="button"
+              class="cancel-form-btn"
+              ng-click="closeForm()"
+              ng-disabled="saving"
+            >
+              Cancel
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- Search Bar -->
+      <div class="doctor-search-bar">
+
+        <input
+          type="text"
+          ng-model="search"
+          placeholder="Search doctors by name or specialty..."
+        />
+
+        <button
+          class="refresh-btn"
+          ng-click="loadDoctors()"
+          ng-disabled="loading || saving"
+        >
+          Refresh
+        </button>
+
+      </div>
+
+      <!-- Loading -->
+      <p class="dashboard-message" ng-if="loading">
+        Loading doctors...
+      </p>
+
+      <!-- Doctor Table -->
+      <div class="doctor-table-container" ng-if="!loading">
+
+        <table class="doctor-table">
+
+          <thead>
+            <tr>
+              <th>Doctor Name</th>
+              <th>Specialty</th>
+              <th>Experience</th>
+              <th>Fee</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr ng-repeat="doctor in doctors |
+                           filter:search track by doctor._id">
+
+              <td>{{ doctor.name }}</td>
+
+              <td>{{ doctor.specialty }}</td>
+
+              <td>{{ doctor.experience }} Years</td>
+
+              <td>₹{{ doctor.fee }}</td>
+
+              <td>
+                <span
+                  class="doctor-status"
+                  ng-class="doctor.available
+                    ? 'status-available'
+                    : 'status-unavailable'"
+                >
+                  {{ doctor.available
+                    ? "Available"
+                    : "Unavailable" }}
+                </span>
+              </td>
+
+              <td>
+
+                <div class="doctor-action-buttons">
+
+                  <button
+                    class="edit-doctor-btn"
+                    ng-click="editDoctor(doctor)"
+                    ng-disabled="saving"
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    class="toggle-doctor-btn"
+                    ng-click="toggleAvailability(doctor)"
+                    ng-disabled="saving"
+                  >
+                    {{ doctor.available
+                      ? "Disable"
+                      : "Enable" }}
+                  </button>
+
+                  <button
+                    class="delete-doctor-btn"
+                    ng-click="deleteDoctor(doctor)"
+                    ng-disabled="saving"
+                  >
+                    Delete
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+            <tr ng-if="(doctors | filter:search).length === 0">
+
+              <td colspan="6" class="empty-table">
+                No doctors found.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="dashboard-footer">
+        MediBook Administration System
+      </div>
+
+    </main>
+
+  </div>
+
+</div>

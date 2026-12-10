@@ -1,0 +1,256 @@
+<div class="admin-layout">
+
+  <!-- Top Navigation -->
+  <header class="admin-topbar">
+
+    <div class="topbar-logo">
+      &#10010; MediBook
+    </div>
+
+    <div class="admin-profile">
+      <span>Admin Portal</span>
+      <div class="profile-avatar">A</div>
+    </div>
+
+  </header>
+
+  <div class="admin-body">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+      <p class="sidebar-heading">MANAGEMENT</p>
+
+      <a href="#!/dashboard" class="sidebar-link">
+        Dashboard
+      </a>
+
+      <a href="#!/doctors" class="sidebar-link">
+        Manage Doctors
+      </a>
+
+      <a href="#!/appointments" class="sidebar-link active">
+        Appointments
+      </a>
+
+      <hr />
+
+      <button
+        class="sidebar-logout"
+        ng-click="logout()"
+      >
+        Logout
+      </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+      <div class="dashboard-heading">
+
+        <div>
+          <h1>Manage Appointments</h1>
+          <p>View and manage patient appointments.</p>
+        </div>
+
+        <button
+          class="refresh-btn"
+          ng-click="loadAppointments()"
+          ng-disabled="loading || cancelling"
+        >
+          Refresh
+        </button>
+
+      </div>
+
+      <!-- Messages -->
+      <p class="login-error" ng-if="error">
+        {{ error }}
+      </p>
+
+      <p class="success-message" ng-if="success">
+        {{ success }}
+      </p>
+
+      <!-- Appointment Statistics -->
+      <div class="stats-grid" ng-if="!loading && !error">
+
+        <div class="stat-card">
+          <div class="stat-icon teal">&#9638;</div>
+          <h2>{{ stats.total }}</h2>
+          <p>Total Appointments</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">&#10003;</div>
+          <h2>{{ stats.confirmed }}</h2>
+          <p>Confirmed Appointments</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">&#10005;</div>
+          <h2>{{ stats.cancelled }}</h2>
+          <p>Cancelled Appointments</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">&#10003;</div>
+          <h2>{{ stats.completed }}</h2>
+          <p>Completed Appointments</p>
+        </div>
+
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="appointment-filter-bar">
+
+        <input
+          type="text"
+          ng-model="search"
+          placeholder="Search by patient, doctor or date..."
+          aria-label="Search appointments"
+        />
+
+        <select
+          ng-model="statusFilter"
+          aria-label="Filter appointment status"
+        >
+          <option value="">All Status</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Cancelled">Cancelled</option>
+          <option value="Completed">Completed</option>
+        </select>
+
+      </div>
+
+      <!-- Loading Message -->
+      <p class="dashboard-message" ng-if="loading">
+        Loading appointments...
+      </p>
+
+      <!-- Appointment Table -->
+      <div
+        class="appointment-table-container"
+        ng-if="!loading"
+      >
+
+        <table class="appointment-table">
+
+          <thead>
+            <tr>
+              <th>Patient Details</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Fee</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr ng-repeat="appointment in appointments |
+                filter:filterAppointments
+                track by appointment._id">
+
+              <td>
+
+                <div class="patient-name">
+                  {{ appointment.patientName }}
+                </div>
+
+                <div class="appointment-subtext">
+                  {{ appointment.email }}
+                </div>
+
+                <div class="appointment-subtext">
+                  {{ appointment.phone }}
+                </div>
+
+              </td>
+
+              <td>
+
+                <div class="patient-name">
+                  {{ appointment.doctorId.name ||
+                     "Doctor unavailable" }}
+                </div>
+
+                <div class="appointment-subtext">
+                  {{ appointment.doctorId.specialty }}
+                </div>
+
+              </td>
+
+              <td>{{ appointment.date }}</td>
+
+              <td>{{ appointment.time }}</td>
+
+              <td>₹{{ appointment.fee }}</td>
+
+              <td>
+
+                <span
+                  class="appointment-status"
+                  ng-class="{
+                    'appointment-confirmed':
+                      appointment.status === 'Confirmed',
+                    'appointment-cancelled':
+                      appointment.status === 'Cancelled',
+                    'appointment-completed':
+                      appointment.status === 'Completed'
+                  }"
+                >
+                  {{ appointment.status }}
+                </span>
+
+              </td>
+
+              <td>
+
+                <button
+                  class="cancel-appointment-btn"
+                  ng-if="appointment.status === 'Confirmed'"
+                  ng-click="cancelAppointment(appointment)"
+                  ng-disabled="cancelling"
+                >
+                  Cancel
+                </button>
+
+                <span
+                  class="appointment-subtext"
+                  ng-if="appointment.status !== 'Confirmed'"
+                >
+                  No action
+                </span>
+
+              </td>
+
+            </tr>
+
+            <tr ng-if="(appointments |
+                filter:filterAppointments).length === 0">
+
+              <td colspan="7" class="empty-table">
+                No appointments found.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="dashboard-footer">
+        MediBook Administration System
+      </div>
+
+    </main>
+
+  </div>
+
+</div>

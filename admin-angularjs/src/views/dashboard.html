@@ -1,0 +1,164 @@
+<div class="admin-layout">
+
+  <!-- Top Navigation Bar -->
+  <header class="admin-topbar">
+
+    <div class="topbar-logo">
+      &#10010; MediBook
+    </div>
+
+    <div class="admin-profile">
+      <span>Admin Portal</span>
+      <div class="profile-avatar">A</div>
+    </div>
+
+  </header>
+
+  <div class="admin-body">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+      <p class="sidebar-heading">MANAGEMENT</p>
+
+      <a href="#!/dashboard" class="sidebar-link active">
+        Dashboard
+      </a>
+
+      <a href="#!/doctors" class="sidebar-link">
+        Manage Doctors
+      </a>
+
+      <a href="#!/appointments" class="sidebar-link">
+        Appointments
+      </a>
+
+      <hr />
+
+      <button
+        class="sidebar-logout"
+        ng-click="logout()"
+      >
+        Logout
+      </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+      <div class="dashboard-heading">
+
+        <div>
+          <h1>Dashboard Overview</h1>
+
+          <p>
+            Welcome back, {{ admin.name }}!
+          </p>
+        </div>
+
+        <button
+          class="refresh-btn"
+          ng-click="loadDashboard()"
+          ng-disabled="loading"
+        >
+          Refresh
+        </button>
+
+      </div>
+
+      <!-- Loading Message -->
+      <p class="dashboard-message" ng-if="loading">
+        Loading dashboard statistics...
+      </p>
+
+      <!-- Error Message -->
+      <p class="login-error" ng-if="error">
+        {{ error }}
+      </p>
+
+      <!-- Statistics Cards -->
+      <div class="stats-grid" ng-if="!loading && !error">
+
+        <div class="stat-card">
+          <div class="stat-icon teal">+</div>
+
+          <h2>{{ stats.totalDoctors }}</h2>
+
+          <p>Total Doctors</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">&#10003;</div>
+
+          <h2>{{ stats.availableDoctors }}</h2>
+
+          <p>Available Doctors</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">&#9638;</div>
+
+          <h2>{{ stats.totalAppointments }}</h2>
+
+          <p>Total Appointments</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">&#10003;</div>
+
+          <h2>{{ stats.confirmedAppointments }}</h2>
+
+          <p>Confirmed Appointments</p>
+        </div>
+
+      </div>
+
+      <!-- Quick Actions -->
+      <section class="quick-actions">
+
+        <h2>Quick Actions</h2>
+
+        <div class="quick-actions-grid">
+
+          <div class="action-card">
+
+            <h3>Manage Doctors</h3>
+
+            <p>
+              Add, update and manage doctor availability.
+            </p>
+
+            <a href="#!/doctors" class="action-btn">
+              Manage Doctors &rarr;
+            </a>
+
+          </div>
+
+          <div class="action-card">
+
+            <h3>Manage Appointments</h3>
+
+            <p>
+              View and manage patient appointments.
+            </p>
+
+            <a href="#!/appointments" class="action-btn">
+              View Appointments &rarr;
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <div class="dashboard-footer">
+        MediBook Administration System
+      </div>
+
+    </main>
+
+  </div>
+
+</div>

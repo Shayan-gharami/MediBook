@@ -1,0 +1,547 @@
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #183b42;
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #07877e;
+}
+
+.logo svg {
+  margin-right: 8px;
+}
+
+.logo span {
+  color: #183b42;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a:hover {
+  color: #07877e;
+}
+
+.login-btn,
+.primary-btn {
+  display: inline-block;
+  background: #07877e;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.nav-links .login-btn:hover,
+.primary-btn:hover {
+  background: #066c65;
+  color: white;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 70px 7%;
+  background: #eaf7f6;
+  min-height: 500px;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-tag {
+  color: #07877e;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: #07877e;
+}
+
+.hero p {
+  color: #64748b;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.hero-image {
+  flex: 1;
+  text-align: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 450px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+/* =========================
+   SPECIALIZATIONS
+========================= */
+
+.specialties {
+  padding: 65px 7%;
+  text-align: center;
+}
+
+.specialties h2,
+.features h2 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.specialties p {
+  color: #64748b;
+}
+
+.specialty-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.specialty-card {
+  padding: 35px 15px;
+  border: 1px solid #dce8e8;
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.specialty-card svg,
+.feature-card svg {
+  color: #07877e;
+  margin-bottom: 18px;
+}
+
+.specialty-card:hover {
+  background: #eaf7f6;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px #0000000d;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.features {
+  padding: 65px 7%;
+  text-align: center;
+  background: #f5faf9;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.feature-card {
+  background: white;
+  padding: 35px 20px;
+  border-radius: 14px;
+}
+
+.feature-card h3 {
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  background: #123b42;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.footer-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.footer p {
+  margin-top: 12px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+/* =========================
+   LOGIN AND REGISTRATION
+========================= */
+
+.auth-container {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  background: #eaf7f6;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.auth-icon {
+  color: #07877e;
+  margin-bottom: 15px;
+}
+
+.auth-card h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.auth-card p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-top: 30px;
+}
+
+.auth-card label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #07877e;
+  box-shadow: 0 0 0 3px #07877e15;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #07877e;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-btn:hover {
+  background: #066c65;
+}
+
+.auth-link {
+  margin-top: 25px;
+}
+
+.auth-link a {
+  color: #07877e;
+  font-weight: bold;
+}
+
+/* =========================
+   DOCTOR LISTING PAGE
+========================= */
+
+.doctors-page {
+  padding: 50px 7%;
+  min-height: 80vh;
+  background: #f5faf9;
+}
+
+.doctors-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.doctors-heading h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.doctors-heading p {
+  color: #64748b;
+}
+
+.doctor-filters {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.doctor-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #dce8e8;
+  border-radius: 8px;
+  padding: 12px 16px;
+  flex: 1;
+  color: #07877e;
+}
+
+.doctor-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 16px;
+}
+
+.doctor-filters select {
+  padding: 12px 18px;
+  border: 1px solid #dce8e8;
+  border-radius: 8px;
+  background: white;
+  font-size: 15px;
+  color: #183b42;
+}
+
+.doctor-count {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.doctor-card {
+  background: white;
+  border: 1px solid #dce8e8;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.doctor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px #00000010;
+}
+
+.doctor-avatar {
+  background: #eaf7f6;
+  color: #07877e;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-info {
+  padding: 22px;
+}
+
+.doctor-info h3 {
+  margin: 12px 0;
+  font-size: 21px;
+}
+
+.doctor-info p {
+  color: #64748b;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.doctor-info h4 {
+  margin: 18px 0;
+  color: #07877e;
+}
+
+.available {
+  color: #16a34a;
+  font-size: 13px;
+}
+
+.unavailable {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.book-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: #07877e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.book-btn:hover {
+  background: #066c65;
+}
+
+.book-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.no-doctors {
+  text-align: center;
+  padding: 40px;
+  color: #64748b;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+  .doctors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .specialty-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .doctors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-filters {
+    flex-direction: column;
+  }
+
+  .auth-card {
+    padding: 25px;
+  }
+}
